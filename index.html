@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Центр психотерапии в Красноярске: индивидуальные консультации, работа с парой, онлайн-встречи. Спокойное пространство и специалисты, подобранные под ваш запрос.">
+<meta name="theme-color" content="#F6F1EA">
+<title>Интегро — центр психотерапии · Красноярск</title>
+<style>
+  :root{
+    --bg:#F6F1EA; --card:#FFFCF7; --ink:#2A2724; --muted:#6F6862;
+    --acc:#7C8F76; --acc-d:#5F7059; --clay:#B98A6A;
+    --line:rgba(42,39,36,.13);
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:-apple-system,"Segoe UI","Inter",Arial,sans-serif;
+    --gut:clamp(20px,5vw,80px);
+    --ease:cubic-bezier(.19,1,.22,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.66;
+    overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%;height:auto}
+  ::selection{background:var(--acc);color:#fff}
+
+  .top{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;
+    justify-content:space-between;gap:24px;padding:22px var(--gut);border-bottom:1px solid transparent;
+    transition:background .45s var(--ease),padding .45s var(--ease),border-color .45s var(--ease)}
+  .top.solid{background:rgba(246,241,234,.94);backdrop-filter:blur(14px);padding:13px var(--gut);
+    border-bottom-color:var(--line)}
+  .mark{font-family:var(--serif);font-size:21px;letter-spacing:.04em}
+  .mark i{font-style:normal;color:var(--acc-d)}
+  .nav{display:flex;gap:28px;list-style:none}
+  .nav a{font-size:11.5px;letter-spacing:.1em;color:var(--muted);transition:color .3s}
+  .nav a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:15px 28px;border:1px solid var(--acc-d);border-radius:40px;background:var(--acc-d);
+    color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.04em;
+    transition:background .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease)}
+  .btn:hover{background:var(--ink);border-color:var(--ink);transform:translateY(-2px)}
+  .btn--ghost{background:transparent;color:var(--ink);border-color:rgba(42,39,36,.28)}
+  .btn--ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .top .btn{padding:10px 20px}
+
+  .hero{padding:clamp(120px,14vw,170px) 0 clamp(40px,6vw,80px)}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(26px,5vw,72px);
+    align-items:center;padding:0 var(--gut)}
+  .kick{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--acc-d);margin-bottom:22px}
+  .kick::before{content:"";width:26px;height:1px;background:var(--acc-d)}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,68px);line-height:1.06;
+    letter-spacing:-.015em;max-width:18ch}
+  h1 em{font-style:italic;color:var(--acc-d)}
+  .hero-lede{max-width:46ch;margin-top:26px;font-size:clamp(14.5px,1.3vw,17px);color:var(--muted)}
+  .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .hero-photo{position:relative;overflow:hidden;aspect-ratio:4/4.4;background:#E7DED2;border-radius:2px}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);will-change:transform}
+  .hero-photo .note{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,252,247,.92);
+    backdrop-filter:blur(6px);padding:14px 16px;font-size:12px;color:var(--muted);border-radius:2px}
+  .hero-photo .note b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:2px}
+
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .strip div{background:var(--bg);padding:clamp(22px,3vw,34px) var(--gut)}
+  .strip b{display:block;font-family:var(--serif);font-size:clamp(18px,2vw,24px);font-weight:400}
+  .strip span{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+
+  .sec{padding:clamp(60px,8vw,116px) var(--gut)}
+  .lbl{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,52px);line-height:1.08;
+    letter-spacing:-.015em;max-width:22ch}
+  h2 em{font-style:italic;color:var(--acc-d)}
+  .lead{max-width:58ch;margin-top:20px;font-size:15px;color:var(--muted)}
+
+  .topics{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px);
+    margin-top:clamp(30px,4.4vw,50px)}
+  .topic{background:var(--card);border:1px solid var(--line);border-radius:4px;
+    padding:clamp(22px,2.8vw,32px);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+  .topic:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(42,39,36,.35)}
+  .topic .num{font-size:11px;letter-spacing:.16em;color:var(--clay)}
+  .topic h3{font-family:var(--serif);font-weight:400;font-size:clamp(19px,2vw,24px);margin:14px 0 8px}
+  .topic p{font-size:13.5px;color:var(--muted)}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+  .split-img{overflow:hidden;aspect-ratio:4/3.4;background:#E7DED2;border-radius:2px}
+  .split-img img{width:100%;height:100%;object-fit:cover}
+  .steps{margin-top:30px;display:grid;gap:0;border-top:1px solid var(--line)}
+  .step{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;
+    border-bottom:1px solid var(--line);align-items:baseline}
+  .step .n{font-family:var(--serif);font-size:16px;color:var(--acc-d)}
+  .step h3{font-size:15.5px;font-weight:600;margin-bottom:3px}
+  .step p{font-size:13.5px;color:var(--muted)}
+
+  .price{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:clamp(30px,4.4vw,50px);
+    background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  .p-card{background:var(--card);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;min-height:250px}
+  .p-card .tag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--clay)}
+  .p-card h3{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.1vw,26px);margin:12px 0 8px}
+  .p-card p{font-size:13.5px;color:var(--muted);max-width:34ch}
+  .p-card .p{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--serif);font-size:clamp(22px,2.4vw,29px)}
+  .p-card .p small{display:block;font-family:var(--sans);font-size:11.5px;color:var(--muted);
+    letter-spacing:.04em;margin-top:4px}
+
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.2vw,26px);
+    margin-top:clamp(30px,4.4vw,50px)}
+  .person{background:var(--card);border:1px solid var(--line);border-radius:4px;
+    padding:clamp(22px,2.8vw,30px)}
+  .person .ava{width:54px;height:54px;border-radius:50%;background:linear-gradient(140deg,#DCE3D6,#C9B7A5);
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:19px;color:#4C5747}
+  .person h3{font-size:16.5px;font-weight:600;margin:16px 0 2px}
+  .person .role{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);margin-bottom:10px}
+  .person p{font-size:13.5px;color:var(--muted)}
+
+  .quote{background:#EDE6DB;padding:clamp(50px,7vw,100px) var(--gut)}
+  .quote blockquote{font-family:var(--serif);font-size:clamp(22px,3.4vw,40px);line-height:1.28;
+    max-width:24ch;letter-spacing:-.01em}
+  .quote blockquote em{font-style:italic;color:var(--acc-d)}
+  .quote figcaption{margin-top:26px;font-size:12.5px;color:var(--muted)}
+
+  .faq{margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  summary{cursor:pointer;font-size:15.5px;font-weight:600;list-style:none;display:flex;
+    justify-content:space-between;gap:20px;align-items:baseline}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:var(--serif);font-size:22px;color:var(--acc-d);line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:12px;font-size:14px;color:var(--muted);max-width:70ch}
+
+  .cta{background:var(--acc-d);color:#F6F1EA;padding:clamp(48px,7vw,92px) var(--gut);
+    display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+  .cta h2{color:#F6F1EA;max-width:20ch}
+  .cta h2 em{color:#DCE3D6}
+  .cta p{margin-top:12px;font-size:14.5px;color:rgba(246,241,234,.8);max-width:42ch}
+  .cta .btn{background:var(--bg);border-color:var(--bg);color:var(--ink)}
+  .cta .btn:hover{background:transparent;color:#F6F1EA;border-color:#F6F1EA}
+
+  .find-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);
+    align-items:start;margin-top:clamp(24px,3.4vw,44px)}
+  dl{display:grid;gap:18px}
+  dt{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  dd{font-size:15.5px}
+  dd a{border-bottom:1px solid var(--line)}
+  dd a:hover{color:var(--acc-d);border-color:var(--acc-d)}
+  .map{position:relative;aspect-ratio:1/1;background:#EDE6DB;border:1px solid var(--line);
+    border-radius:4px;overflow:hidden}
+  .map i{position:absolute;background:rgba(42,39,36,.06)}
+  .map .pin{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;
+    background:var(--acc-d);transform:translate(-50%,-50%);animation:pulse 3s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,143,118,.45)}
+    70%{box-shadow:0 0 0 26px rgba(124,143,118,0)}100%{box-shadow:0 0 0 0 rgba(124,143,118,0)}}
+  .map-cap{position:absolute;left:14px;bottom:12px;font-size:10px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted)}
+  .disclaimer{margin-top:28px;padding:16px 18px;border-left:2px solid var(--clay);
+    font-size:12.5px;color:var(--muted);max-width:64ch}
+
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+    padding:30px var(--gut);border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+
+  .rv{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .d1{transition-delay:.09s}.d2{transition-delay:.18s}.d3{transition-delay:.27s}
+
+  @media(max-width:900px){
+    .hero-grid,.split,.find-grid{grid-template-columns:1fr}
+    .topics,.price,.team{grid-template-columns:1fr 1fr}
+    .strip{grid-template-columns:1fr}
+    .nav{display:none}
+    .hero-photo{aspect-ratio:4/3.4}
+    .hero{padding-top:110px}
+  }
+  @media(max-width:600px){
+    .topics,.price,.team{grid-template-columns:1fr}
+    .top .btn{padding:9px 16px;font-size:11px}
+    .cta{align-items:flex-start}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+    .rv{opacity:1;transform:none}
+    .hero-photo img{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="mark" href="#top">интегро<i>.</i></a>
+  <nav aria-label="Навигация">
+    <ul class="nav">
+      <li><a href="#topics">С чем приходят</a></li>
+      <li><a href="#how">Как проходит</a></li>
+      <li><a href="#price">Стоимость</a></li>
+      <li><a href="#team">Специалисты</a></li>
+      <li><a href="#find">Контакты</a></li>
+    </ul>
+  </nav>
+  <a class="btn" href="#find">Записаться</a>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="kick">Красноярск · очно и онлайн</span>
+      <h1>Место, где можно говорить <em>без оглядки</em></h1>
+      <p class="hero-lede">Психотерапия — это не «поговорить за жизнь». Это регулярные встречи со специалистом, где вы разбираете то, что мешает, и постепенно меняете это. В своём темпе, без давления.</p>
+      <div class="acts">
+        <a class="btn" href="#find">Первая встреча</a>
+        <a class="btn btn--ghost" href="#how">Как это устроено</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img id="heroImg" src="img/hero.jpg" alt="Спокойный кабинет с двумя креслами">
+      <div class="note"><b>Кабинет в центре города</b>Тихая комната, без очередей и ожидания в коридоре.</div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div><b>Очно и онлайн</b><span>выбираете формат сами</span></div>
+  <div><b>Конфиденциально</b><span>без записи и обсуждений вне кабинета</span></div>
+  <div><b>Подбор специалиста</b><span>по запросу, а не по свободному окну</span></div>
+</div>
+
+<section class="sec" id="topics">
+  <p class="lbl rv">01 — с чем приходят</p>
+  <h2 class="rv d1">Не обязательно<br>«всё плохо»,<br><em>чтобы прийти</em></h2>
+  <p class="lead rv d2">Чаще приходят не в кризисе, а с ощущением, что дальше так не хочется. Ниже — самые частые запросы; если своего не нашли, это нормально, напишите своими словами.</p>
+
+  <div class="topics">
+    <div class="topic rv"><span class="num">01</span><h3>Тревога</h3>
+      <p>Постоянное напряжение, мысли по кругу, трудно расслабиться даже дома.</p></div>
+    <div class="topic rv d1"><span class="num">02</span><h3>Выгорание</h3>
+      <p>Работа, которая раньше нравилась, больше не даёт ничего. Силы кончаются к обеду.</p></div>
+    <div class="topic rv d2"><span class="num">03</span><h3>Отношения</h3>
+      <p>Ссоры по одному и тому же кругу, молчание, ощущение, что вас не слышат.</p></div>
+    <div class="topic rv"><span class="num">04</span><h3>Самооценка</h3>
+      <p>Внутренний критик громче голоса разума. Сложно отказывать и просить.</p></div>
+    <div class="topic rv d1"><span class="num">05</span><h3>Потеря и горе</h3>
+      <p>Утрата, развод, переезд — когда нужно место, чтобы это пережить, а не «перешагнуть».</p></div>
+    <div class="topic rv d2"><span class="num">06</span><h3>Сложный выбор</h3>
+      <p>Остаться или уйти, менять ли профессию. Когда советов много, а решения нет.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="how" style="padding-top:0">
+  <div class="split">
+    <div class="split-img rv"><img src="img/room.jpg" alt="Кабинет для консультаций"></div>
+    <div>
+      <p class="lbl rv">02 — как проходит</p>
+      <h2 class="rv d1">Первая встреча<br><em>и дальше</em></h2>
+      <div class="steps">
+        <div class="step rv d2"><span class="n">01</span><div><h3>Знакомство, 20 минут</h3>
+          <p>Бесплатный разговор: что происходит, чего хотите, подходит ли вам специалист.</p></div></div>
+        <div class="step rv d2"><span class="n">02</span><div><h3>Формулируем запрос</h3>
+          <p>Вместе решаем, с чего начать. Не нужно приходить с готовым «диагнозом».</p></div></div>
+        <div class="step rv d3"><span class="n">03</span><div><h3>Регулярные встречи</h3>
+          <p>Обычно раз в неделю, 50–60 минут. Частоту обсуждаем и меняем по ходу.</p></div></div>
+        <div class="step rv d3"><span class="n">04</span><div><h3>Завершение</h3>
+          <p>Не «бросаем на полпути»: договариваемся, как понять, что результат достигнут.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="price" style="padding-top:0">
+  <p class="lbl rv">03 — стоимость</p>
+  <h2 class="rv d1">Понятные<br><em>форматы</em></h2>
+
+  <div class="price">
+    <div class="p-card rv">
+      <span class="tag">индивидуально</span>
+      <h3>Одна встреча</h3>
+      <p>60 минут один на один со специалистом. Очно в кабинете или онлайн — по вашему выбору.</p>
+      <div class="p">3 500 ₽<small>60 минут · очно или онлайн</small></div>
+    </div>
+    <div class="p-card rv d1">
+      <span class="tag">для пары</span>
+      <h3>Парная встреча</h3>
+      <p>90 минут для двоих. Не «суд», а место, где слышно каждого и видно, где ломается разговор.</p>
+      <div class="p">5 000 ₽<small>90 минут · очно</small></div>
+    </div>
+    <div class="p-card rv d2">
+      <span class="tag">из другого города</span>
+      <h3>Онлайн</h3>
+      <p>Видеовстреча из любого места. Тот же специалист, та же длительность, тот же формат работы.</p>
+      <div class="p">3 000 ₽<small>60 минут · видеосвязь</small></div>
+    </div>
+  </div>
+  <p class="rv d3" style="margin-top:22px;font-size:12.5px;color:var(--muted);max-width:70ch">
+    Оплата после встречи, переводом или картой. Если нужно отменить — предупредите за 24 часа, иначе встреча считается состоявшейся.
+  </p>
+</section>
+
+<section class="sec" id="team" style="padding-top:0">
+  <p class="lbl rv">04 — специалисты</p>
+  <h2 class="rv d1">Кто<br><em>принимает</em></h2>
+  <div class="team">
+    <div class="person rv">
+      <div class="ava">К</div>
+      <h3>Когнитивно-поведенческий подход</h3>
+      <div class="role">тревога · выгорание</div>
+      <p>Работа с мыслями и поведением: разбираем, какие установки держат напряжение, и меняем их на практике.</p>
+    </div>
+    <div class="person rv d1">
+      <div class="ava">С</div>
+      <h3>Системная семейная терапия</h3>
+      <div class="role">пары · отношения</div>
+      <p>Смотрит на отношения как на систему: кто что делает, как это поддерживается и что можно изменить вдвоём.</p>
+    </div>
+    <div class="person rv d2">
+      <div class="ava">Т</div>
+      <h3>Травма-ориентированный подход</h3>
+      <div class="role">потеря · тяжёлый опыт</div>
+      <p>Медленный, бережный темп. Сначала — устойчивость и ресурс, потом — работа с тем, что болит.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <figure>
+    <blockquote class="rv">«Хорошая терапия — это не когда вам дают ответы, а когда вы перестаёте бояться <em>своих собственных</em>».</blockquote>
+    <figcaption class="rv d1">Принцип, на который мы опираемся в работе</figcaption>
+  </figure>
+</section>
+
+<section class="sec">
+  <p class="lbl rv">05 — вопросы</p>
+  <h2 class="rv d1">Что обычно<br><em>спрашивают</em></h2>
+  <div class="faq">
+    <details class="rv d2"><summary>Сколько встреч понадобится?</summary>
+      <p>Зависит от запроса: иногда достаточно 5–8 встреч, иногда работа идёт месяцами. На первой встрече специалист скажет честно, реалистичный ли у вас запрос и сколько примерно времени он займёт.</p></details>
+    <details class="rv d2"><summary>Это конфиденциально?</summary>
+      <p>Да. Ничего не обсуждается вне кабинета и не передаётся третьим лицам. Исключения — только те, что прямо предусмотрены законом и о которых вас предупредят заранее.</p></details>
+    <details class="rv d3"><summary>Можно ли онлайн, если я не в Красноярске?</summary>
+      <p>Да, формат видеовстреч ничем не отличается по содержанию. Нужны только тихое место и стабильный интернет.</p></details>
+    <details class="rv d3"><summary>А если специалист не подойдёт?</summary>
+      <p>Скажите об этом — это нормальная ситуация, а не неудобство. Подберём другого специалиста или поможем найти его вне центра.</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <div>
+    <h2 class="rv">Первый разговор —<br><em>бесплатный</em></h2>
+    <p class="rv d1">20 минут, чтобы понять, подходим ли мы друг другу. Без обязательств и без «продажи» дальнейших встреч.</p>
+  </div>
+  <a class="btn rv d2" href="#find">Записаться на знакомство</a>
+</section>
+
+<section class="sec" id="find">
+  <p class="lbl rv">06 — контакты</p>
+  <h2 class="rv d1">Написать<br><em>или позвонить</em></h2>
+  <div class="find-grid">
+    <div>
+      <dl>
+        <div class="rv d2"><dt>Адрес</dt><dd>Красноярск, ул. Мира, 00</dd></div>
+        <div class="rv d2"><dt>Часы</dt><dd>пн–сб 9:00 — 21:00</dd></div>
+        <div class="rv d3"><dt>Телефон</dt><dd><a href="tel:+70000000000">+7 900 000-00-00</a></dd></div>
+        <div class="rv d3"><dt>ВКонтакте</dt><dd><a href="#find">vk.com/…</a></dd></div>
+      </dl>
+      <p class="disclaimer rv d3">Сайт не заменяет медицинскую помощь и не ставит диагноз. Если состояние острое — сильная боль, угроза жизни, потеря сознания — звоните 112 или 103.</p>
+    </div>
+    <div class="map rv d2" role="img" aria-label="Схема расположения">
+      <i style="left:0;right:0;top:31%;height:16px"></i>
+      <i style="left:0;right:0;top:70%;height:9px"></i>
+      <i style="top:0;bottom:0;left:26%;width:10px"></i>
+      <i style="top:0;bottom:0;left:69%;width:7px"></i>
+      <div class="pin"></div>
+      <span class="map-cap">Красноярск</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span class="mark">интегро<i>.</i></span>
+  <span>центр психотерапии · Красноярск</span>
+  <span>демо-макет · Тимофей</span>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.rv');
+  var io = null;
+  if ('IntersectionObserver' in window && !reduce) {
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    for (var i=0;i<items.length;i++) io.observe(items[i]);
+  } else {
+    for (var j=0;j<items.length;j++) items[j].classList.add('in');
+  }
+
+  var top = document.getElementById('top');
+  var heroImg = document.getElementById('heroImg');
+  var ticking = false;
+  function frame(){
+    var y = window.scrollY;
+    if (top) top.classList.toggle('solid', y > 40);
+    if (heroImg && !reduce) {
+      heroImg.style.transform = 'scale(1.04) translate3d(0,' + (y * 0.05).toFixed(1) + 'px,0)';
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+  }, {passive:true});
+  frame();
+})();
+</script>
+</body>
+</html>
